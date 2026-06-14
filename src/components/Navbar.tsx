@@ -2,9 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 const navLinks = [
-  { label: 'HOME', href: '/' },
+  { label: 'HOME', href: '#home' },
   { label: 'ABOUT ME', href: '#about' },
   { label: 'EXPERTISE', href: '#expertise' },
   { label: 'EXPERIENCE', href: '#experience' },
@@ -17,97 +18,85 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50"
-      style={{ backgroundColor: 'rgba(6, 13, 26, 0.95)', borderBottom: '1px solid rgba(201,168,76,0.15)', backdropFilter: 'blur(8px)' }}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex flex-col items-center group">
-          <LogoSVG />
-        </Link>
+    <nav className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3">
+      {/* Logo — top left, layered above hero image */}
+      <Link href="/" className="shrink-0">
+        <Image
+          src="/waqar-qureshi-logo-transparent.png"
+          alt="Waqar Qureshi"
+          width={512  }
+          height={512}
+          className="object-contain"
+          priority
+        />
+      </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-xs font-semibold tracking-wider transition-colors"
-              style={{ color: link.label === 'HOME' ? 'var(--gold)' : 'var(--text-muted)' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = link.label === 'HOME' ? 'var(--gold)' : 'var(--text-muted)')}
-            >
-              {link.label}
-              {link.label === 'HOME' && (
-                <div style={{ height: '2px', backgroundColor: 'var(--gold)', marginTop: '2px' }} />
-              )}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Download CV */}
-        <a
-          href="#"
-          className="hidden lg:flex items-center gap-2 btn-outline-gold text-xs font-semibold tracking-wider"
-          style={{ borderRadius: '2px' }}
-        >
-          DOWNLOAD CV
-          <DownloadIcon />
-        </a>
-
-        {/* Mobile hamburger */}
-        <button
-          className="lg:hidden p-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-          style={{ color: 'var(--gold)' }}
-        >
-          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            {mobileOpen
-              ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              : <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />}
-          </svg>
-        </button>
+      {/* Desktop nav links */}
+      <div className="hidden lg:flex items-center gap-7">
+        {navLinks.map((link) => (
+          <Link
+            key={link.label}
+            href={link.href}
+            className="font-cinzel text-xs font-semibold tracking-widest transition-colors"
+            style={{ color: link.label === 'HOME' ? 'var(--gold)' : 'rgba(255,255,255,0.75)' }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = link.label === 'HOME' ? 'var(--gold)' : 'rgba(255,255,255,0.75)')}
+          >
+            {link.label}
+            {link.label === 'HOME' && (
+              <div style={{ height: '2px', backgroundColor: 'var(--gold)', marginTop: '3px' }} />
+            )}
+          </Link>
+        ))}
       </div>
 
-      {/* Mobile Menu */}
+      {/* Download CV */}
+      <a
+        href="#"
+        className="hidden lg:flex items-center gap-2 font-cinzel text-xs font-semibold tracking-widest btn-outline-gold"
+        style={{ borderRadius: '2px' }}
+      >
+        DOWNLOAD CV
+        <DownloadIcon />
+      </a>
+
+      {/* Mobile hamburger */}
+      <button
+        className="lg:hidden p-2"
+        onClick={() => setMobileOpen(!mobileOpen)}
+        aria-label="Toggle menu"
+        style={{ color: 'var(--gold)' }}
+      >
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          {mobileOpen
+            ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            : <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />}
+        </svg>
+      </button>
+
+      {/* Mobile dropdown */}
       {mobileOpen && (
-        <div style={{ backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-gold)' }} className="lg:hidden px-6 py-4 flex flex-col gap-4">
+        <div
+          className="absolute top-full left-0 right-0 px-6 py-5 flex flex-col gap-4 lg:hidden"
+          style={{ backgroundColor: 'rgba(6,13,26,0.97)', borderTop: '1px solid var(--border-gold)' }}
+        >
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-semibold tracking-wider"
-              style={{ color: 'var(--text-muted)' }}
+              className="font-cinzel text-sm font-semibold tracking-widest"
+              style={{ color: 'rgba(255,255,255,0.8)' }}
               onClick={() => setMobileOpen(false)}
             >
               {link.label}
             </Link>
           ))}
-          <a href="#" className="btn-outline-gold text-xs font-semibold tracking-wider text-center mt-2" style={{ borderRadius: '2px' }}>
+          <a href="#" className="btn-outline-gold font-cinzel text-xs tracking-widest text-center mt-2" style={{ borderRadius: '2px' }}>
             DOWNLOAD CV
           </a>
         </div>
       )}
-    </header>
-  )
-}
-
-function LogoSVG() {
-  return (
-    <svg width="70" height="70" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      {/* Circular globe background */}
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#c9a84c" strokeWidth="1.5" opacity="0.6" />
-      {/* Globe lines */}
-      <ellipse cx="50" cy="50" rx="28" ry="46" fill="none" stroke="#c9a84c" strokeWidth="1" opacity="0.35" />
-      <ellipse cx="50" cy="50" rx="46" ry="18" fill="none" stroke="#c9a84c" strokeWidth="1" opacity="0.35" />
-      {/* W letter */}
-      <text x="50" y="62" textAnchor="middle" fontSize="42" fontWeight="bold" fontFamily="Georgia, serif" fill="#c9a84c" opacity="0.95">W</text>
-      {/* Bottom text */}
-      <text x="50" y="94" textAnchor="middle" fontSize="6" fontFamily="Arial" letterSpacing="2" fill="#c9a84c" opacity="0.8">WAQAR QURESHI</text>
-      <text x="50" y="104" textAnchor="middle" fontSize="4.5" fontFamily="Arial" letterSpacing="1.5" fill="#94a3b8" opacity="0.7">LEADERSHIP BEYOND BOUNDARIES</text>
-    </svg>
+    </nav>
   )
 }
 

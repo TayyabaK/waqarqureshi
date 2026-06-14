@@ -15,8 +15,12 @@
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
-  --font-sans: var(--font-geist-sans);
+  --font-cinzel: var(--font-cinzel);
   --font-mono: var(--font-geist-mono);
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), 'Georgia', serif;
 }
 
 body {
