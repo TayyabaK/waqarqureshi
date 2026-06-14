@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #060d1a;
+  --bg-primary: #050a12;
   --bg-secondary: #0a1628;
   --bg-card: #0d1f35;
-  --gold: #c9a84c;
+  --gold: #c5a059;
+  --amber-gold: #d4a853;
   --gold-light: #e8c96a;
-  --teal: #4a9d7e;
+  --teal: #3d8b72;
   --text-primary: #ffffff;
   --text-muted: #94a3b8;
-  --border-gold: rgba(201, 168, 76, 0.3);
+  --border-gold: rgba(197, 160, 89, 0.45);
 }
 
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
   --font-cinzel: var(--font-cinzel);
+  --font-montserrat: var(--font-montserrat);
   --font-mono: var(--font-geist-mono);
 }
 
 .font-cinzel {
   font-family: var(--font-cinzel), 'Georgia', serif;
+}
+
+.font-sans-nav {
+  font-family: var(--font-montserrat), 'Helvetica Neue', sans-serif;
 }
 
 body {
@@ -42,30 +48,31 @@ body {
 }
 
 .btn-gold {
-  background-color: var(--gold);
-  color: #060d1a;
-  font-weight: 700;
-  padding: 0.625rem 1.5rem;
-  border: 1px solid var(--gold);
-  transition: background-color 0.2s, color 0.2s;
+  background: linear-gradient(180deg, #e8c96a 0%, #c5a059 50%, #a8843a 100%);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  transition: filter 0.2s, transform 0.2s;
 }
 
 .btn-gold:hover {
-  background-color: var(--gold-light);
+  filter: brightness(1.08);
 }
 
 .btn-outline {
   background-color: transparent;
   color: var(--text-primary);
   font-weight: 600;
-  padding: 0.625rem 1.5rem;
-  border: 1px solid var(--text-primary);
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--gold);
   transition: background-color 0.2s, border-color 0.2s;
 }
 
 .btn-outline:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  background-color: rgba(197, 160, 89, 0.12);
+  border-color: var(--gold-light);
+  color: var(--text-primary);
 }
 
 .btn-outline-gold {
