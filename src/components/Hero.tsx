@@ -55,7 +55,7 @@ export default function Hero() {
           >
             <span className="hero-name-waqar">WAQAR</span>
             <br />
-            <span className="hero-name-qureshi">QURESHI</span>
+            <span className="hero-name-qureshi mt-6">QURESHI</span>
           </h1>
 
           {/* Description */}
